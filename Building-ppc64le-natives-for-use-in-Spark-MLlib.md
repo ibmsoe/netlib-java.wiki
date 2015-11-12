@@ -1,8 +1,5 @@
 ## Build instructions
 
-    git clone https://github.com/ibmsoe/netlib-java.git
-    cd netlib-java
-
     cd generator
     # edit pom.xml to comment out maven-gpg-plugin
     mvn clean compile
