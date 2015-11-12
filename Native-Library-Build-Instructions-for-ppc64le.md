@@ -15,7 +15,8 @@
     mvn install
 
     cd native_system/ppc
-    # ensure libgfortran, libblas and liblapack are installed.  See alternative implementations below.
+    # ensure libgfortran, libblas and liblapack are installed.
+    # See below for alternative implementations.
     mvn clean compile
     ldd linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
         linux-vdso64.so.1 =>  (0x00003fffa0cb0000)
