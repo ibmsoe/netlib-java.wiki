@@ -35,12 +35,12 @@
 
 ## Bundle the following in a new jar
 
-* Contents of ~/.m2/repository/com/github/fommil/jniloader/1.1/jniloader-1.1.jar
 * Contents of native_system/java/target/classes
 * Native library at native_system/ppc/linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
+* Contents of jniloader jar with ppc64le support (https://github.com/fommil/jniloader)
 
+jar -tf native-netlib.jar
 
-    jar -tf native-netlib.jar
     META-INF/
     META-INF/MANIFEST.MF
     com/
@@ -79,8 +79,9 @@ Clone and build OpenBLAS library from https://github.com/xianyi/OpenBLAS
 ## ESSL
 
 _Work in progress.  Still working to resolve all symbols needed by libessl._  
-Edit linux-ppc64le/pom.xml to specify -lessl in place of -lblas and -llapack
 
+    cd native_system/ppc
+    # edit linux-ppc64le/pom.xml to specify -lessl in place of -lblas and -llapack
     mvn clean compile
     ldd linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
         linux-vdso64.so.1 =>  (0x00003fffb4c20000)
