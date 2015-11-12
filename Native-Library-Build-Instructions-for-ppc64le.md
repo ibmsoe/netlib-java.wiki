@@ -56,6 +56,8 @@ jar -tf native-netlib.jar
     com/github/fommil/jni/JniLoader.class
     netlib-native_system-linux-ppc64le.so
 
+Ensure the jar is in the classpath of your spark executor(s).
+
 
 # Alternative BLAS implementations
 
