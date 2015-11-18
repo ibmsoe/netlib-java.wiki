@@ -62,7 +62,8 @@ Ensure the jar is in the classpath of your spark executor(s).
 
 Clone and build OpenBLAS library from https://github.com/xianyi/OpenBLAS
 
-    cd native_system/ppc
+    # Build netlib-native_system-linux-ppc64le.so for OpenBLAS
+    cd <path-to-netlib-java-src>/native_system/ppc
     # edit linux-ppc64le/pom.xml to specify -lopenblas in place of -lblas and -llapack
     # also add a "-L<library_path_to_libopenblas>" if necessary.
     mvn clean compile
@@ -76,11 +77,37 @@ Clone and build OpenBLAS library from https://github.com/xianyi/OpenBLAS
         libpthread.so.0 => /lib/powerpc64le-linux-gnu/libpthread.so.0 (0x00003fff882d0000)
         /lib64/ld64.so.2 (0x000000004e090000)
 
+## ATLAS
+
+[Download](http://sourceforge.net/projects/math-atlas/files/Developer%20%28unstable%29/3.11.38/) ATLAS version 3.11.38.
+[Download](http://www.netlib.org/lapack/lapack-3.5.0.tgz) LAPACK version 3.5.0
+
+    # Build atlas library
+    mkdir build
+    cd build
+    <path-to-untarred-ATLAS>/configure --shared --with-netlib-lapack-tarfile=<path-to-lapack>/lapack-3.5.0.tgz
+    make
+    cd lib
+    # remove '$(LIBINSTdir)/' from -soname linker option to avoid hard-coding an absolute location
+    vi Makefile
+    # build serial shared object: libsatlas.so
+    make shared
+    # build parallel shared object: libtatlas.so
+    make ptshared
+
+
+    # Build netlib-native_system-linux-ppc64le.so for ATLAS
+    cd <path-to-netlib-java-src>/native_system/ppc
+    # edit linux-ppc64le/pom.xml to specify -l[st]atlas in place of -lblas and -llapack
+    # also add a "-L<library_path_to_lib[st]atlas>" if necessary.
+    mvn clean compile
+
 ## ESSL
 
 _Work in progress.  Still working to resolve all symbols needed by libessl._  
 
-    cd native_system/ppc
+    # Build netlib-native_system-linux-ppc64le.so for ESSL
+    cd <path-to-netlib-java-src>/native_system/ppc
     # edit linux-ppc64le/pom.xml to specify -lessl in place of -lblas and -llapack
     mvn clean compile
     ldd linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
