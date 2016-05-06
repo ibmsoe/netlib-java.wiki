@@ -60,7 +60,15 @@ Ensure the jar is in the classpath of your spark executor(s).
 
 ## OpenBLAS
 
-Clone and build OpenBLAS library from https://github.com/xianyi/OpenBLAS
+Clone OpenBLAS library from https://github.com/xianyi/OpenBLAS
+
+    # install fortran compiler
+    apt-get install gfortran libgfortran3
+
+    # build latest release (0.2.18) in single-threaded mode
+    cd OpenBLAS
+    git checkout -b 0.2.18 v0.2.18
+    USE_THREAD=0 make
 
     # Build netlib-native_system-linux-ppc64le.so for OpenBLAS
     cd <path-to-netlib-java-src>/native_system/ppc
@@ -80,13 +88,22 @@ Clone and build OpenBLAS library from https://github.com/xianyi/OpenBLAS
 ## ATLAS
 
 [Download](http://sourceforge.net/projects/math-atlas/files/Developer%20%28unstable%29/3.11.38/) ATLAS version 3.11.38.
-[Download](http://www.netlib.org/lapack/lapack-3.5.0.tgz) LAPACK version 3.5.0
+[Download](http://www.netlib.org/lapack/lapack-3.6.0.tgz) LAPACK version 3.6.0
+
+    # install fortran compiler
+    apt-get install gfortran libgfortran3 cpufrequtils
+
+    # Disable CPU throttling
+    NCORES=<number of physical cores>
+    CPUS=`for (( c=0; c<NCORES*8; c +=8 )) do printf "$c "; done`
+    for c in $CPUS; do echo $c; sudo cpufreq-set -c $c -g performance; done
 
     # Build atlas library
     mkdir build
     cd build
-    <path-to-untarred-ATLAS>/configure --shared --with-netlib-lapack-tarfile=<path-to-lapack>/lapack-3.5.0.tgz
+    <path-to-untarred-ATLAS>/configure --shared --with-netlib-lapack-tarfile=<path-to-lapack>/lapack-3.6.0.tgz -b 64 -D c -DWALL --force-tids="$NCORES $CPUS"
     make
+    make check
     cd lib
     # remove '$(LIBINSTdir)/' from -soname linker option to avoid hard-coding an absolute location
     vi Makefile
