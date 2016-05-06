@@ -118,20 +118,39 @@ Clone OpenBLAS library from https://github.com/xianyi/OpenBLAS
     # edit linux-ppc64le/pom.xml to specify -l[st]atlas in place of -lblas and -llapack
     # also add a "-L<library_path_to_lib[st]atlas>" if necessary.
     mvn clean compile
+    ldd linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
+        linux-vdso64.so.1 =>  (0x00003fffa91a0000)
+        libgfortran.so.3 => /usr/lib/powerpc64le-linux-gnu/libgfortran.so.3 (0x00003fffa8e60000)
+        libsatlas.so => <library_path>/libsatlas.so (0x00003fffa5070000)
+        libc.so.6 => /lib/powerpc64le-linux-gnu/libc.so.6 (0x00003fffa4e90000)
+        libm.so.6 => /lib/powerpc64le-linux-gnu/libm.so.6 (0x00003fffa4da0000)
+        libgcc_s.so.1 => /lib/powerpc64le-linux-gnu/libgcc_s.so.1 (0x00003fffa4d60000)
+        libpthread.so.0 => /lib/powerpc64le-linux-gnu/libpthread.so.0 (0x00003fffa4d20000)
+        /lib64/ld64.so.2 (0x0000000030820000)
 
-## ESSL
+## IBM ESSL
 
-_Work in progress.  Still working to resolve all symbols needed by libessl._  
+Acquire IBM ESSL and XL Fortran compiler runtime.
 
     # Build netlib-native_system-linux-ppc64le.so for ESSL
     cd <path-to-netlib-java-src>/native_system/ppc
-    # edit linux-ppc64le/pom.xml to specify -lessl in place of -lblas and -llapack
+
+    # edit linux-ppc64le/pom.xml to specify
+    #   -lessl -lxlf90_r -lxl -lxlomp_ser -lxlfmath -lm -L/opt/ibm/xlf/15.1.3/lib -L/opt/ibm/xlsmp/4.1.3/lib -R/opt/ibm/lib
+    # ahead of complete BLAS (e.g. OpenBLAS)
     mvn clean compile
     ldd linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
-        linux-vdso64.so.1 =>  (0x00003fffb4c20000)
-        libgfortran.so.3 => /usr/lib/powerpc64le-linux-gnu/libgfortran.so.3 (0x00003fffb48c0000)
-        libessl.so.1 => /usr/lib/libessl.so.1 (0x00003fffb2680000)
-        libc.so.6 => /lib/powerpc64le-linux-gnu/libc.so.6 (0x00003fffb24c0000)
-        libm.so.6 => /lib/powerpc64le-linux-gnu/libm.so.6 (0x00003fffb23e0000)
-        libgcc_s.so.1 => /lib/powerpc64le-linux-gnu/libgcc_s.so.1 (0x00003fffb23b0000)
-        /lib64/ld64.so.2 (0x00000000557f0000)
+        linux-vdso64.so.1 =>  (0x00003fffa7db0000)
+        libessl.so.1 => /usr/lib/libessl.so.1 (0x00003fffa5900000)
+        libxlf90_r.so.1 => /opt/ibm/lib/libxlf90_r.so.1 (0x00003fffa4f90000)
+        libxlomp_ser.so.1 => /opt/ibm/lib/libxlomp_ser.so.1 (0x00003fffa4f60000)
+        libm.so.6 => /lib/powerpc64le-linux-gnu/libm.so.6 (0x00003fffa4e70000)
+        libopenblas.so.0 => <library_path>/libopenblas.so.0 (0x00003fffa4240000)
+        libgfortran.so.3 => /usr/lib/powerpc64le-linux-gnu/libgfortran.so.3 (0x00003fffa4100000)
+        libc.so.6 => /lib/powerpc64le-linux-gnu/libc.so.6 (0x00003fffa3f20000)
+        /lib64/ld64.so.2 (0x000000004bd40000)
+        libxlfmath.so.1 => /opt/ibm/lib/libxlfmath.so.1 (0x00003fffa3ef0000)
+        librt.so.1 => /lib/powerpc64le-linux-gnu/librt.so.1 (0x00003fffa3ec0000)
+        libpthread.so.0 => /lib/powerpc64le-linux-gnu/libpthread.so.0 (0x00003fffa3e80000)
+        libgcc_s.so.1 => /lib/powerpc64le-linux-gnu/libgcc_s.so.1 (0x00003fffa3e40000)
+        libdl.so.2 => /lib/powerpc64le-linux-gnu/libdl.so.2 (0x00003fffa3e10000)
