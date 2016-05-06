@@ -135,9 +135,8 @@ Acquire IBM ESSL and XL Fortran compiler runtime.
     # Build netlib-native_system-linux-ppc64le.so for ESSL
     cd <path-to-netlib-java-src>/native_system/ppc
 
-    # edit linux-ppc64le/pom.xml to specify
+    # edit linux-ppc64le/pom.xml to specify the following ahead of complete BLAS (e.g. OpenBLAS):
     #   -lessl -lxlf90_r -lxl -lxlomp_ser -lxlfmath -lm -L/opt/ibm/xlf/15.1.3/lib -L/opt/ibm/xlsmp/4.1.3/lib -R/opt/ibm/lib
-    # ahead of complete BLAS (e.g. OpenBLAS)
     mvn clean compile
     ldd linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
         linux-vdso64.so.1 =>  (0x00003fffa7db0000)
