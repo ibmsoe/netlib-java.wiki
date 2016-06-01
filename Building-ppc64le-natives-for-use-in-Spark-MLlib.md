@@ -26,6 +26,17 @@
         /lib64/ld64.so.2 (0x0000000049ca0000)
     mvn install
 
+    cd ../../native_ref/ppc
+    mvn clean compile
+    ldd linux-ppc64le/target/netlib-native_ref-linux-ppc64le.so                        
+        linux-vdso64.so.1 =>  (0x00003fff939e0000)
+        libgfortran.so.3 => /usr/lib/powerpc64le-linux-gnu/libgfortran.so.3 (0x00003fff933f0000)
+        libc.so.6 => /lib/powerpc64le-linux-gnu/libc.so.6 (0x00003fff93210000)
+        libm.so.6 => /lib/powerpc64le-linux-gnu/libm.so.6 (0x00003fff93120000)
+        libgcc_s.so.1 => /lib/powerpc64le-linux-gnu/libgcc_s.so.1 (0x00003fff930e0000)
+        /lib64/ld64.so.2 (0x0000000026b90000)
+    mvn install
+
     cd ../../all
     # edit pom.xml to comment out non-ppc native dependencies
     mvn clean
