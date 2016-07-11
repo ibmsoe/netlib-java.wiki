@@ -11,7 +11,8 @@
     mvn clean compile
     mvn install
 
-    cd native_system/ppc
+    cd native_system/xbuilds
+    # edit pom.xml to replace x86 and arm modules with linux-ppc64le
     # ensure libgfortran, libblas and liblapack are installed.
     # See below for alternative implementations.
     mvn clean compile
@@ -26,7 +27,8 @@
         /lib64/ld64.so.2 (0x0000000049ca0000)
     mvn install
 
-    cd ../../native_ref/ppc
+    cd ../../native_ref/xbuilds
+    # edit pom.xml to replace x86 and arm modules with linux-ppc64le
     mvn clean compile
     ldd linux-ppc64le/target/netlib-native_ref-linux-ppc64le.so                        
         linux-vdso64.so.1 =>  (0x00003fff939e0000)
@@ -38,14 +40,15 @@
     mvn install
 
     cd ../../all
-    # edit pom.xml to comment out non-ppc native dependencies
+    # edit pom.xml to replace non-ppc native dependencies with
+    #   netlib-native_ref-linux-ppc64le and netlib-native_system-linux-ppc64le
     mvn clean
     mvn install
 
 ## Bundle the following in a new jar
 
 * Contents of native_system/java/target/classes
-* Native library at native_system/ppc/linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
+* Native library at native_system/xbuilds/linux-ppc64le/target/netlib-native_system-linux-ppc64le.so
 * Contents of jniloader jar with ppc64le support (https://github.com/fommil/jniloader)
 
 jar -tf native-netlib.jar
@@ -82,7 +85,7 @@ Clone OpenBLAS library from https://github.com/xianyi/OpenBLAS
     USE_THREAD=0 make
 
     # Build netlib-native_system-linux-ppc64le.so for OpenBLAS
-    cd <path-to-netlib-java-src>/native_system/ppc
+    cd <path-to-netlib-java-src>/native_system/xbuilds
     # edit linux-ppc64le/pom.xml to specify -lopenblas in place of -lblas and -llapack
     # also add a "-L<library_path_to_libopenblas>" if necessary.
     mvn clean compile
@@ -125,7 +128,7 @@ Clone OpenBLAS library from https://github.com/xianyi/OpenBLAS
 
 
     # Build netlib-native_system-linux-ppc64le.so for ATLAS
-    cd <path-to-netlib-java-src>/native_system/ppc
+    cd <path-to-netlib-java-src>/native_system/xbuilds
     # edit linux-ppc64le/pom.xml to specify -l[st]atlas in place of -lblas and -llapack
     # also add a "-L<library_path_to_lib[st]atlas>" if necessary.
     mvn clean compile
@@ -144,7 +147,7 @@ Clone OpenBLAS library from https://github.com/xianyi/OpenBLAS
 Acquire IBM ESSL and XL Fortran compiler runtime.
 
     # Build netlib-native_system-linux-ppc64le.so for ESSL
-    cd <path-to-netlib-java-src>/native_system/ppc
+    cd <path-to-netlib-java-src>/native_system/xbuilds
 
     # edit linux-ppc64le/pom.xml to specify the following ahead of complete BLAS (e.g. OpenBLAS):
     #   -lessl -lxlf90_r -lxl -lxlomp_ser -lxlfmath -lm -L/opt/ibm/xlf/15.1.3/lib -L/opt/ibm/xlsmp/4.1.3/lib -R/opt/ibm/lib
