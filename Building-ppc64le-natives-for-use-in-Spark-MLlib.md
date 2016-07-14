@@ -6,13 +6,10 @@
     mvn install
 
     cd ..
-    # edit native_ref/pom.xml to comment out osx-* and win-* modules
-    # edit native_system/pom.xml to comment out osx-* and win-* modules
     mvn clean compile
     mvn install
 
     cd native_system/xbuilds
-    # edit pom.xml to replace x86 and arm modules with linux-ppc64le
     # ensure libgfortran, libblas and liblapack are installed.
     # See below for alternative implementations.
     mvn clean compile
@@ -28,7 +25,6 @@
     mvn install
 
     cd ../../native_ref/xbuilds
-    # edit pom.xml to replace x86 and arm modules with linux-ppc64le
     mvn clean compile
     ldd linux-ppc64le/target/netlib-native_ref-linux-ppc64le.so                        
         linux-vdso64.so.1 =>  (0x00003fff939e0000)
@@ -40,8 +36,6 @@
     mvn install
 
     cd ../../all
-    # edit pom.xml to replace non-ppc native dependencies with
-    #   netlib-native_ref-linux-ppc64le and netlib-native_system-linux-ppc64le
     mvn clean
     mvn install
 
